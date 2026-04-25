@@ -45,20 +45,23 @@ src/
 ## Key Decisions
 
 ### Component Structure
+
 - `App` owns all state (page, status, name) and passes down to the custom hook
 - `Character` is a pure presentational component wrapped in `React.memo` to prevent unnecessary re-renders
 - `useCharacters` custom hook isolates all data-fetching logic
 
 ### Performance
+
 - `React.memo` on `Character` prevents re-render when siblings change
 - `useCallback` on handlers prevents recreation on every render
-- Debounced name input (400ms) reduces API calls while typing
 - `loading="lazy"` on images for faster initial render
 
 ### CORS
+
 The Rick and Morty API returns `Access-Control-Allow-Origin: *` on all responses, so no proxy or workaround is needed.
 
 ### Error Handling
+
 - API 404 (no results for a filter) shows an empty state rather than an error
 - Network errors show a retry screen
 - Loading state shows a portal spinner

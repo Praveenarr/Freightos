@@ -16,10 +16,8 @@ export default function App() {
   const gridRef = useRef(null);
 
   const handleNameChange = useCallback((e) => {
-    setName(e.target.value.toLowerCase());
-    setPage(1);
+    setInputValue(e.target.value.toLowerCase());
   }, []);
-
   // Reset page when status changes
   const handleStatusChange = useCallback((e) => {
     setStatus(e.target.value);
@@ -31,13 +29,16 @@ export default function App() {
     status,
     name: name,
   });
-
+  const [inputValue, setInputValue] = useState(name);
   // Scroll to top of grid smoothly on page change
   useEffect(() => {
-    if (gridRef.current) {
-      gridRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }, [page]);
+    const timer = setTimeout(() => {
+      setName(inputValue);
+      setPage(1);
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [inputValue]);
 
   const totalPages = info?.pages ?? 1;
   const currentCount = info?.count ?? 0;
@@ -116,7 +117,7 @@ export default function App() {
                 type="text"
                 className="filter-input"
                 placeholder="e.g. Rick, Morty, Beth..."
-                value={name}
+                value={inputValue}
                 onChange={handleNameChange}
                 autoComplete="off"
               />
